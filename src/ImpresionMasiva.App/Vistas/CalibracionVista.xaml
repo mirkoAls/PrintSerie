@@ -1,0 +1,115 @@
+<UserControl x:Class="ImpresionMasiva.App.Vistas.CalibracionVista"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controles="clr-namespace:ImpresionMasiva.App.Controles">
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="380" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,14,0">
+                <TextBlock Text="T4 · Impresora y papel" Style="{StaticResource Titulo}" />
+                <TextBlock Style="{StaticResource Nota}"
+                           Text="Imprime la hoja de calibración con el perfil de la izquierda: impresora, bandeja, papel y ajuste. Para medir dónde pone el driver el 0,0, dejar el ajuste en 0. Para la variación de la impresora, imprimir 10 hojas seguidas de la misma bandeja." />
+
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <TextBlock Text="Cantidad de hojas" VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <TextBox x:Name="Cantidad" Text="3" Width="50" TextChanged="AlCambiarCantidad" />
+                </StackPanel>
+                <Button x:Name="BotonImprimir" Content="Imprimir la hoja de calibración" Click="AlImprimir" />
+                <TextBlock x:Name="EstadoImpresion" Style="{StaticResource Nota}" />
+
+                <TextBlock Text="Medidas" Style="{StaticResource Subtitulo}" />
+                <TextBlock Style="{StaticResource Nota}"
+                           Text="Con regla, en mm, del borde del papel al centro de la cruz 1: X desde el borde izquierdo e Y desde el superior." />
+                <TextBlock Text="Ajuste con el que se imprimieron las hojas (mm)" Style="{StaticResource Etiqueta}" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="X" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <TextBox x:Name="AjusteAplicadoX" Grid.Column="1" Text="0" />
+                    <TextBlock Grid.Column="2" Text="Y" VerticalAlignment="Center" Margin="8,0,4,0" />
+                    <TextBox x:Name="AjusteAplicadoY" Grid.Column="3" Text="0" />
+                </Grid>
+
+                <DataGrid x:Name="Medidas" Margin="0,8,0,0" AutoGenerateColumns="False" CanUserAddRows="False"
+                          CanUserDeleteRows="False" CanUserSortColumns="False" HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal" MaxHeight="300">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Hoja" Binding="{Binding Hoja}" IsReadOnly="True" />
+                        <DataGridTextColumn Header="Cruz 1 · X (mm)" Binding="{Binding X, UpdateSourceTrigger=PropertyChanged}" Width="*" />
+                        <DataGridTextColumn Header="Cruz 1 · Y (mm)" Binding="{Binding Y, UpdateSourceTrigger=PropertyChanged}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <TextBlock Text="En una de las hojas" Style="{StaticResource Etiqueta}" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Cruz 2 · X" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <TextBox x:Name="Cruz2X" Grid.Column="1" />
+                    <TextBlock Grid.Column="2" Text="Y" VerticalAlignment="Center" Margin="8,0,4,0" />
+                    <TextBox x:Name="Cruz2Y" Grid.Column="3" />
+                    <TextBlock Grid.Row="1" Text="Línea de 100 mm" VerticalAlignment="Center" Margin="0,6,4,0" />
+                    <TextBox x:Name="Linea" Grid.Row="1" Grid.Column="1" Margin="0,6,0,0" />
+                </Grid>
+
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <TextBlock Text="Tolerancia necesaria ±" VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <TextBox x:Name="Tolerancia" Text="1,0" Width="50" />
+                    <TextBlock Text="mm" VerticalAlignment="Center" Margin="4,0,0,0" />
+                </StackPanel>
+
+                <Button Content="Calcular el ajuste" Click="AlCalcular" />
+                <Border Style="{StaticResource Resultado}">
+                    <TextBlock x:Name="ResultadoCalculo" TextWrapping="Wrap" Text="Cargar las medidas y calcular." />
+                </Border>
+                <Button x:Name="BotonUsarAjuste" Content="Usar este ajuste en el perfil" Click="AlUsarAjuste" IsEnabled="False" />
+
+                <TextBlock Text="Presupuesto de tolerancia" Style="{StaticResource Subtitulo}" />
+                <TextBlock Style="{StaticResource Nota}"
+                           Text="Cada fuente como ± en mm. Son independientes, así que se combinan con la raíz cuadrada de la suma de sus cuadrados." />
+                <Grid Margin="0,6,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="70" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Ubicación de la línea preimpresa en el diseño" VerticalAlignment="Center" />
+                    <TextBox x:Name="FuenteUbicacion" Grid.Column="1" Margin="0,2" />
+                    <TextBlock Grid.Row="1" Text="Variación del papel preimpreso" VerticalAlignment="Center" />
+                    <TextBox x:Name="FuentePapel" Grid.Row="1" Grid.Column="1" Margin="0,2" />
+                    <TextBlock Grid.Row="2" Text="Variación de la impresora" VerticalAlignment="Center" />
+                    <TextBox x:Name="FuenteImpresora" Grid.Row="2" Grid.Column="1" Margin="0,2" />
+                    <TextBlock Grid.Row="3" Text="Error del ajuste de calibración" VerticalAlignment="Center" />
+                    <TextBox x:Name="FuenteAjuste" Grid.Row="3" Grid.Column="1" Margin="0,2" />
+                </Grid>
+                <Button Content="Calcular la tolerancia lograda" Click="AlCalcularPresupuesto" />
+                <Border Style="{StaticResource Resultado}" Margin="0,10,0,12">
+                    <TextBlock x:Name="ResultadoPresupuesto" TextWrapping="Wrap" Text="Completar las fuentes que ya se midieron." />
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <controles:VisorHoja x:Name="Visor" Grid.Column="1" />
+    </Grid>
+</UserControl>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>ImpresionMasiva.App</RootNamespace>
+    <AssemblyName>ImpresionMasiva</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="ReachFramework" />
+    <Reference Include="System.Printing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ImpresionMasiva.Nucleo\ImpresionMasiva.Nucleo.csproj" />
+  </ItemGroup>
+
+</Project>

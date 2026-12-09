@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>ImpresionMasiva.Nucleo</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="ReachFramework" />
+    <Reference Include="System.Printing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Fijado en 2.7.6, la última con licencia Apache 2.0 pura. Desde la 2.8 los binarios traen un acuerdo
+         de cuota de mantenimiento (OSMF) para uso con ingresos de US$10.000 al año o más. No actualizar sin revisarlo. -->
+    <PackageReference Include="NPOI" Version="2.7.6" />
+  </ItemGroup>
+
+</Project>
