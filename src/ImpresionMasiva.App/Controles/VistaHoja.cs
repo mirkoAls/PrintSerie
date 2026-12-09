@@ -5,7 +5,10 @@ using ImpresionMasiva.Nucleo.Composicion;
 
 namespace ImpresionMasiva.App.Controles;
 
-/// <summary>Muestra una página compuesta sobre una hoja blanca, a tamaño real con zoom 100 %.</summary>
+/// <summary>
+/// Muestra una página compuesta sobre una hoja blanca. Con zoom 100 % el tamaño en el monitor es aproximado:
+/// Windows supone 96 DIP por pulgada según su escala, no mide el monitor. Las medidas valen sobre el papel.
+/// </summary>
 public sealed class VistaHoja : FrameworkElement
 {
     private static readonly Brush SombraFuera = Congelar(new SolidColorBrush(Color.FromArgb(70, 120, 120, 120)));
