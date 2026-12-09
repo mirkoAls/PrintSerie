@@ -1,0 +1,18 @@
+<UserControl x:Class="ImpresionMasiva.Vistas.InventarioVista"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="12">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="T0 · Inventario de esta estación" Style="{StaticResource Titulo}" />
+            <TextBlock Style="{StaticResource Nota}"
+                       Text="Versión de Windows, .NET Framework, escala de pantalla y cada impresora con su driver, sus bandejas, su área imprimible y si acepta un tamaño personalizado. Repetirlo en cada estación. Las preguntas del final se completan en el mismo texto antes de guardarlo." />
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="BotonGenerar" Content="Generar inventario" Click="AlGenerar" Margin="0,8,8,0" />
+                <Button x:Name="BotonGuardar" Content="Guardar como texto…" Click="AlGuardar" IsEnabled="False" />
+            </StackPanel>
+        </StackPanel>
+        <TextBox x:Name="Informe" Margin="0,10,0,0" FontFamily="Consolas" FontSize="12"
+                 AcceptsReturn="True" TextWrapping="NoWrap"
+                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" />
+    </DockPanel>
+</UserControl>
