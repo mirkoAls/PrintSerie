@@ -7,7 +7,12 @@
     <RootNamespace>ImpresionMasiva</RootNamespace>
     <AssemblyName>ImpresionMasiva</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>ImpresionMasiva.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="ImpresionMasiva.ico" />
+  </ItemGroup>
 
   <ItemGroup>
     <Reference Include="ReachFramework" />
