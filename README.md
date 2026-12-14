@@ -8,9 +8,29 @@ Nació para eventos: a veces llegan 100 certificados ya impresos y falta añadir
 
 ## Así se ve
 
-![Pantalla principal de PrintSerie: paso 1, importar la lista desde Excel](docs/capturas/principal.png)
-
 El recorrido guía en cuatro pasos: **Tu lista → El certificado → Ubicar los datos → Imprimir**.
+
+### 1. Tu lista
+Importa las personas desde un Excel (una fila por persona, una columna por dato).
+
+![Paso 1 — Tu lista](docs/capturas/paso1-lista.png)
+
+### 2. El certificado
+Carga el diseño en PDF, Word o imagen (o trabaja solo sobre las hojas ya impresas) y elige el tamaño de hoja.
+
+![Paso 2 — El certificado](docs/capturas/paso2-certificado.png)
+
+### 3. Ubicar los datos
+Arrastra cada columna a su lugar sobre el certificado y ajusta fuente, tamaño y posición en milímetros.
+
+![Paso 3 — Ubicar los datos](docs/capturas/paso3-ubicar.png)
+
+### 4. Imprimir
+Elige la impresora, marca a quiénes imprimir y confirma el lote, con prueba en papel y ajuste fino de posición.
+
+![Paso 4 — Imprimir](docs/capturas/paso4-imprimir.png)
+
+> Las capturas usan un certificado y datos de ejemplo (nombres ficticios).
 
 ## Qué resuelve que Word no hace cómodo
 
