@@ -39,8 +39,9 @@ public static class Registro
 {
     private static readonly object Cerrojo = new object();
 
+    // Sin instalador: el programa se copia como carpeta bin, y el registro viaja con ella.
     public static string Ruta { get; set; } = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ImpresionMasiva", "registro.log");
+        AppDomain.CurrentDomain.BaseDirectory, "Registro", "registro.log");
 
     public static void Escribir(string tipo, string mensaje)
     {

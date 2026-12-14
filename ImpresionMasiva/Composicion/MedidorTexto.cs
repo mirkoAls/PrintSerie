@@ -6,16 +6,16 @@ namespace ImpresionMasiva.Composicion;
 
 public static class MedidorTexto
 {
-    public static Typeface CrearTypeface(string fuente, bool negrita) =>
-        new Typeface(new FontFamily(fuente), FontStyles.Normal, negrita ? FontWeights.Bold : FontWeights.Normal, FontStretches.Normal);
+    public static Typeface CrearTypeface(string fuente, bool negrita, bool cursiva = false) =>
+        new Typeface(new FontFamily(fuente), cursiva ? FontStyles.Italic : FontStyles.Normal, negrita ? FontWeights.Bold : FontWeights.Normal, FontStretches.Normal);
 
     /// <summary>
     /// Siempre en modo Ideal: el modo Display ajusta los anchos a los píxeles de la pantalla
     /// y el texto mediría distinto que en el papel.
     /// </summary>
-    public static FormattedText Formatear(string texto, string fuente, double tamanoPt, bool negrita = false) =>
+    public static FormattedText Formatear(string texto, string fuente, double tamanoPt, bool negrita = false, bool cursiva = false) =>
         new FormattedText(texto ?? string.Empty, CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
-            CrearTypeface(fuente, negrita), Unidades.PuntosADip(tamanoPt), Brushes.Black, null,
+            CrearTypeface(fuente, negrita, cursiva), Unidades.PuntosADip(tamanoPt), Brushes.Black, null,
             TextFormattingMode.Ideal, 1.0);
 
     public static double AnchoMm(string texto, string fuente, double tamanoPt, bool negrita = false) =>

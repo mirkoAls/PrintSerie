@@ -21,15 +21,18 @@ public sealed class InfoHojaExcel
 
 public sealed class FilaExcel
 {
-    public FilaExcel(int numeroFila, bool oculta, IReadOnlyList<string> valores)
+    public FilaExcel(int numeroFila, bool oculta, IReadOnlyList<string> valores, bool revisar = false)
     {
         NumeroFila = numeroFila;
         Oculta = oculta;
         Valores = valores;
+        Revisar = revisar;
     }
 
     /// <summary>Número de fila tal como lo muestra Excel (1 = primera).</summary>
     public int NumeroFila { get; }
+    public bool Revisar { get; }
+    public string Etiqueta => Revisar ? $"{NumeroFila} ⚠" : NumeroFila.ToString();
 
     public bool Oculta { get; }
 

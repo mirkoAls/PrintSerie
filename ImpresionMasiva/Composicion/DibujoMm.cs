@@ -41,7 +41,10 @@ public sealed class DibujoMm
 
     public void Texto(TextoColocado colocado)
     {
-        var formato = MedidorTexto.Formatear(colocado.Texto, colocado.Fuente, colocado.TamanoPt, colocado.Negrita);
+        var formato = MedidorTexto.Formatear(colocado.Texto, colocado.Fuente, colocado.TamanoPt, colocado.Negrita, colocado.Cursiva);
+        if (colocado.Subrayado) formato.SetTextDecorations(System.Windows.TextDecorations.Underline);
+        if (colocado.ColorHex != "#000000")
+            formato.SetForegroundBrush(new SolidColorBrush((Color)ColorConverter.ConvertFromString(colocado.ColorHex)));
         contexto.DrawText(formato, new Point(Dip(colocado.IzquierdaMm), Dip(colocado.LineaBaseMm) - formato.Baseline));
     }
 

@@ -1,34 +1,195 @@
 <Window x:Class="ImpresionMasiva.VentanaPrincipal"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:controles="clr-namespace:ImpresionMasiva.Controles"
-        xmlns:vistas="clr-namespace:ImpresionMasiva.Vistas"
-        Title="Impresión masiva · Fase 0 · pruebas técnicas"
-        Icon="ImpresionMasiva.ico"
-        Width="1320" Height="880" MinWidth="1000" MinHeight="640"
-        WindowStartupLocation="CenterScreen">
-    <DockPanel>
-        <Border DockPanel.Dock="Bottom" BorderBrush="#DDD" BorderThickness="0,1,0,0" Padding="10,3">
-            <TextBlock x:Name="BarraEstado" Foreground="#555" />
-        </Border>
-        <Border DockPanel.Dock="Left" Width="290" BorderBrush="#DDD" BorderThickness="0,0,1,0">
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <controles:PerfilControl x:Name="Perfil" Margin="12" />
-            </ScrollViewer>
-        </Border>
-        <TabControl Margin="6">
-            <TabItem Header="T0 · Inventario">
-                <vistas:InventarioVista />
-            </TabItem>
-            <TabItem Header="T2 · Texto y XPS">
-                <vistas:TextoVista x:Name="VistaTexto" />
-            </TabItem>
-            <TabItem Header="T3 · Excel">
-                <vistas:ExcelVista />
-            </TabItem>
-            <TabItem Header="T4 · Impresora y calibración">
-                <vistas:CalibracionVista x:Name="VistaCalibracion" />
-            </TabItem>
-        </TabControl>
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:c="clr-namespace:ImpresionMasiva.Controles"
+ Title="Impresión masiva" Icon="ImpresionMasiva.ico" Width="1200" Height="790"
+ MinWidth="940" MinHeight="600" WindowStartupLocation="CenterScreen"
+ Background="{StaticResource Fondo}" Foreground="{StaticResource TextoPrincipal}" FontFamily="Segoe UI" FontSize="14">
+ <DockPanel Background="{StaticResource Fondo}">
+  <Border DockPanel.Dock="Top" Background="White" Padding="30,16">
+   <UniformGrid Rows="1" x:Name="Pasos">
+    <RadioButton Style="{StaticResource IndicadorPaso}" Tag="1" Content="Tu lista" Click="Ir"/>
+    <RadioButton Style="{StaticResource IndicadorPaso}" Tag="2" Content="El certificado" Click="Ir"/>
+    <RadioButton Style="{StaticResource IndicadorPaso}" Tag="3" Content="Ubicar los datos" Click="Ir"/>
+    <RadioButton Style="{StaticResource IndicadorPaso}" Tag="4" Content="Imprimir" Click="Ir"/>
+   </UniformGrid>
+  </Border>
+  <Border DockPanel.Dock="Bottom" Background="White" Padding="24,12">
+   <DockPanel>
+    <TextBlock DockPanel.Dock="Bottom" Margin="0,6,0,0" Foreground="{StaticResource TextoSecundario}"
+               Text="Abre un trabajo guardado para recuperar la lista, el diseño y la posición de cada dato."/>
+    <Button DockPanel.Dock="Right" x:Name="Siguiente" Style="{StaticResource BotonPrincipal}" Click="Avanzar" MinWidth="135"/>
+    <Button DockPanel.Dock="Right" x:Name="Atras" Content="Atrás" Click="Volver" Margin="0,0,12,0"/>
+    <Button Content="Abrir trabajo guardado…" Click="Abrir"/>
+    <Button x:Name="GuardarBoton" Content="Guardar trabajo…" Click="Guardar" Margin="8,0"/>
+    <Button x:Name="BotonRegistro" Content="Ver registro" Style="{StaticResource BotonDiscreto}" Click="AlVerRegistro" HorizontalAlignment="Left"/>
+   </DockPanel>
+  </Border>
+  <Grid Margin="30,18">
+   <DockPanel x:Name="Lista">
+    <TextBlock DockPanel.Dock="Top" Style="{StaticResource TituloPagina}" Text="Tu lista de personas"/>
+    <Border x:Name="Zona" DockPanel.Dock="Top" Background="{StaticResource AcentoSuave}" CornerRadius="12" Margin="0,14" Padding="16" AllowDrop="True" Drop="SoltarExcel">
+     <StackPanel x:Name="PanelArchivo" VerticalAlignment="Center" HorizontalAlignment="Center">
+      <TextBlock x:Name="Archivo" FontSize="19" FontWeight="SemiBold" Text="Arrastra aquí tu archivo de Excel" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+      <TextBlock x:Name="Ayuda" Margin="0,6,0,18" Text="Usa una fila por persona y una columna por dato, por ejemplo Nombre y Cargo."/>
+      <Button Content="Elegir Excel…" Click="Elegir" Style="{StaticResource BotonPrincipal}" HorizontalAlignment="Center" Margin="12,0,0,0"/>
+     </StackPanel>
+    </Border>
+    <StackPanel DockPanel.Dock="Top" x:Name="Opciones" Visibility="Collapsed">
+     <StackPanel Orientation="Horizontal">
+      <ComboBox x:Name="Hojas" Width="180" SelectionChanged="CambiarHoja" Margin="0,0,14,0"/>
+      <TextBlock Text="Los títulos están en la fila" VerticalAlignment="Center"/>
+      <TextBox x:Name="Fila" Width="56" Margin="8,0" KeyDown="TeclaFila"/>
+      <Button Content="Aplicar" Click="Aplicar"/>
+      <TextBlock Text="   Usa 0 si no hay títulos." VerticalAlignment="Center"/>
+     </StackPanel>
+     <TextBlock x:Name="Cuenta" Margin="0,12" TextWrapping="Wrap"/>
+    </StackPanel>
+    <StackPanel x:Name="Edicion" DockPanel.Dock="Top" Visibility="Collapsed" Margin="0,0,0,8">
+     <WrapPanel>
+      <Button Content="Separar columna…" Click="SepararColumna" Style="{StaticResource BotonPrincipal}"/>
+      <Button Content="Columnas y orden…" Click="Organizar" Margin="6,0" ToolTip="Elegir, quitar o renombrar columnas y revisar el orden de los datos"/>
+      <Button Content="Deshacer" Click="Deshacer" x:Name="DeshacerLista" ToolTip="Deshacer con Ctrl + Z · Rehacer con Ctrl + Y"/>
+     </WrapPanel>
+     <TextBlock x:Name="AyudaLista" Margin="0,8,0,0" Foreground="{StaticResource TextoSecundario}" TextWrapping="Wrap"/>
+    </StackPanel>
+    <Popup x:Name="EdicionCelda" Placement="Relative" StaysOpen="False" Opened="EnfocarCelda">
+     <Border Background="White" BorderBrush="{StaticResource Acento}" BorderThickness="1" CornerRadius="4" Padding="2">
+      <StackPanel>
+       <TextBox x:Name="TextoCelda" Padding="6,4" PreviewKeyDown="TeclaEdicion" TextWrapping="Wrap"
+                MaxHeight="120" VerticalScrollBarVisibility="Auto"/>
+       <TextBlock Margin="6,4" FontSize="12" Foreground="{StaticResource TextoSecundario}" Text="Enter para guardar · Esc para cancelar"/>
+      </StackPanel>
+     </Border>
+    </Popup>
+    <DataGrid x:Name="Tabla" IsReadOnly="True" AutoGenerateColumns="False" CanUserSortColumns="True" PreviewKeyDown="TeclaTabla"
+              SelectionUnit="Cell" SelectionMode="Single" CanUserReorderColumns="True" FrozenColumnCount="1"
+              Sorting="OrdenarTabla" ColumnReordered="ColumnaMovida" PreviewMouseLeftButtonDown="IniciarCelda"
+              PreviewMouseMove="ArrastrarCelda" AllowDrop="True" DragOver="SobreCelda" Drop="SoltarCelda"
+              HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{StaticResource Borde}" AlternatingRowBackground="{StaticResource SuperficieSuave}" RowHeight="32" ColumnHeaderHeight="36" EnableColumnVirtualization="True">
+     <DataGrid.RowStyle><Style TargetType="DataGridRow"><Style.Triggers>
+      <DataTrigger Binding="{Binding Oculta}" Value="True"><Setter Property="Foreground" Value="Gray"/><Setter Property="Background" Value="#EEEEEE"/></DataTrigger>
+     </Style.Triggers></Style></DataGrid.RowStyle>
+    </DataGrid>
+   </DockPanel>
+   <Grid x:Name="Editor" Visibility="Collapsed">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="360"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,14,0">
+     <StackPanel>
+      <StackPanel x:Name="Diseno">
+       <TextBlock Style="{StaticResource TituloPagina}" Text="El certificado"/>
+       <TextBlock Margin="0,14,0,6" Text="¿Tienes el diseño en un archivo?"/>
+       <Button Content="Sí, elegir PDF, Word o imagen…" Click="Fondo"/>
+       <Button Margin="0,6" Content="No, solo tengo las hojas impresas" Click="SinFondo"/>
+       <TextBlock x:Name="NombreFondo" TextWrapping="Wrap"/>
+       <TextBlock Margin="0,18,0,6" Text="Tamaño de la hoja"/>
+       <ComboBox x:Name="Formato" SelectionChanged="CambiarPapel"/>
+       <TextBlock Text="Ancho × alto · edita las medidas para personalizar" Margin="0,10,0,5" FontSize="13"/>
+       <StackPanel Orientation="Horizontal">
+        <TextBox x:Name="Ancho" Width="86" ToolTip="Ancho" Text="210"/>
+        <TextBlock Text="  ×  " VerticalAlignment="Center"/>
+        <TextBox x:Name="Alto" Width="86" ToolTip="Alto" Text="297"/>
+        <ComboBox x:Name="Unidad" Width="76" Margin="8,0,0,0"/>
+       </StackPanel>
+       <CheckBox x:Name="Horizontal" Content="Hoja horizontal" Click="Girar" Margin="0,12"/>
+       <TextBlock x:Name="ErrorPapel" Foreground="#973F0B" TextWrapping="Wrap"/>
+       <TextBlock Text="¿Qué quieres imprimir?" Margin="0,16,0,8"/>
+       <RadioButton x:Name="Solo" Content="Solo lo que añadí (hojas ya impresas)" Click="Modo" IsChecked="True"/>
+       <RadioButton x:Name="Completo" Content="El certificado completo en hojas en blanco" Click="Modo" Margin="0,10"/>
+      </StackPanel>
+      <StackPanel x:Name="Ubicar">
+       <TextBlock Style="{StaticResource TituloPagina}" Text="Ubicar los datos"/>
+       <TextBlock TextWrapping="Wrap" Text="Arrastra una columna a la hoja. En ese lugar aparecerá el dato de cada persona." Margin="0,6,0,6"/>
+       <ListBox x:Name="Columnas" MaxHeight="90" ScrollViewer.HorizontalScrollBarVisibility="Disabled" PreviewMouseLeftButtonDown="InicioColumna" PreviewMouseMove="Arrastrar" MouseDoubleClick="Centrar">
+        <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
+        <ListBox.ItemTemplate><DataTemplate><Border Background="{StaticResource AcentoSuave}" CornerRadius="4" Padding="8,4" Cursor="Hand"><TextBlock Text="{Binding}" Foreground="{StaticResource Acento}"/></Border></DataTemplate></ListBox.ItemTemplate>
+       </ListBox>
+       <TextBlock TextWrapping="Wrap" Text="Los textos fijos, logos y firmas se repiten en todas las hojas. Arrastra imágenes desde el Escritorio." Margin="0,8,0,2" FontSize="13" Foreground="{StaticResource TextoSecundario}"/>
+       <DockPanel Margin="0,6">
+        <Button Content="+ Imagen" DockPanel.Dock="Right" Click="Firma" ToolTip="Insertar una imagen o firma"/>
+        <Button Content="Unir columna al dato" Click="Unir" Margin="0,0,6,0"/>
+       </DockPanel>
+       <DockPanel><Button DockPanel.Dock="Right" Content="+ Texto" Click="Fijo"/><TextBox x:Name="Literal" ToolTip="Escribe un texto fijo"/></DockPanel>
+       <TextBlock Text="Dato seleccionado" FontWeight="SemiBold" Margin="0,12,0,5"/>
+       <ComboBox x:Name="Campos" SelectionChanged="Editar"/>
+       <StackPanel x:Name="Propiedades">
+        <StackPanel x:Name="Tipografia">
+         <DockPanel Margin="0,8,0,6">
+          <TextBox DockPanel.Dock="Right" Width="49" x:Name="Puntos" ToolTip="Tamaño en puntos" Margin="6,0,0,0"/>
+          <ComboBox x:Name="Fuente" MaxDropDownHeight="340" TextSearch.TextPath="." ToolTip="Tipo de letra">
+           <ComboBox.ItemTemplate><DataTemplate><TextBlock FontFamily="{Binding}" Text="{Binding}" FontSize="16"/></DataTemplate></ComboBox.ItemTemplate>
+          </ComboBox>
+         </DockPanel>
+         <StackPanel Orientation="Horizontal">
+          <ToggleButton x:Name="Negrita" Content="N" FontWeight="Bold" ToolTip="Negrita" Width="34" Height="32"/>
+          <ToggleButton x:Name="Cursiva" Content="C" FontFamily="Georgia" FontStyle="Italic" ToolTip="Cursiva" Width="34" Margin="4,0"/>
+          <ToggleButton x:Name="Subrayado" ToolTip="Subrayado" Width="34"><TextBlock Text="S" TextDecorations="Underline"/></ToggleButton>
+          <ComboBox x:Name="Alineacion" Width="120" Margin="10,0,0,0" ToolTip="Alineación"/>
+         </StackPanel>
+         <DockPanel Margin="0,8,0,0">
+          <TextBox x:Name="Tinta" DockPanel.Dock="Right" Width="86" MaxLength="7" ToolTip="Color personalizado, por ejemplo #17365D"/>
+          <UniformGrid x:Name="Paleta" Rows="1" Margin="0,0,6,0"/>
+         </DockPanel>
+         <CheckBox x:Name="Obligatorio" Content="Exigir todos los datos de esta línea" Margin="0,8"/>
+        </StackPanel>
+        <UniformGrid Columns="3" Margin="0,4">
+         <TextBlock Text="X (mm)"/><TextBlock Text="Y (mm)"/><TextBlock Text="Ancho (mm)"/>
+         <TextBox x:Name="X"/><TextBox x:Name="Y"/><TextBox x:Name="Maximo"/>
+        </UniformGrid>
+       </StackPanel>
+      </StackPanel>
+      <StackPanel x:Name="Salida">
+       <TextBlock Style="{StaticResource TituloPagina}" Text="Imprimir"/>
+       <TextBlock Text="Impresora" Margin="0,10,0,4"/>
+       <ComboBox x:Name="Impresoras" SelectionChanged="ElegirImpresora"/>
+       <TextBlock Text="Tomar las hojas de" Margin="0,8,0,4"/>
+       <ComboBox x:Name="Origen" SelectionChanged="ReiniciarAjuste"/>
+       <TextBlock TextWrapping="Wrap" Margin="0,12" Text="Prueba en papel común y compáralo con el certificado. Cada flecha mueve la impresión 1 mm."/>
+       <Button Content="Imprimir una de prueba" Click="Prueba"/>
+       <UniformGrid Rows="1" Margin="0,6">
+        <Button Content="←" Tag="0" Click="Mover"/>
+        <Button Content="→" Tag="1" Click="Mover"/>
+        <Button Content="↑" Tag="2" Click="Mover"/>
+        <Button Content="↓" Tag="3" Click="Mover"/>
+       </UniformGrid>
+       <TextBlock x:Name="Ajuste"/>
+       <TextBlock TextWrapping="Wrap" Text="Marca a quiénes imprimir. Para continuar desde un certificado, selecciónalo y pulsa «Desde aquí»." Margin="0,14,0,6"/>
+       <UniformGrid Rows="1"><Button Content="Visibles" Click="Visibles"/><Button Content="Ninguna" Click="Ninguna"/><Button Content="Desde aquí" Click="Desde"/></UniformGrid>
+       <ListBox x:Name="Personas" Height="190" SelectionChanged="Revisar">
+        <ListBox.ItemTemplate><DataTemplate><CheckBox Content="{Binding Nombre}" IsChecked="{Binding Elegida,Mode=TwoWay}" Click="Marcar"/></DataTemplate></ListBox.ItemTemplate>
+       </ListBox>
+      </StackPanel>
+     </StackPanel>
+    </ScrollViewer>
+    <DockPanel Grid.Column="1" Margin="12,0,0,0">
+     <TextBlock DockPanel.Dock="Bottom" x:Name="Aviso" TextWrapping="Wrap" Foreground="#923E07" Margin="0,8"/>
+     <StackPanel DockPanel.Dock="Bottom" x:Name="Revision" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+      <Button Content="‹" Click="Anterior" ToolTip="Ver la persona anterior"/><TextBlock x:Name="Numero" VerticalAlignment="Center" Margin="16,0"/><Button Content="›" Click="Posterior" ToolTip="Ver la persona siguiente"/>
+     </StackPanel>
+     <TextBlock x:Name="AyudaTeclas" DockPanel.Dock="Bottom" Text="Flechas para mover 0,1 mm   ·   Mayús + flechas para 1 mm   ·   Supr para eliminar" FontSize="12" TextWrapping="Wrap" HorizontalAlignment="Center" Foreground="{StaticResource TextoSecundario}"/>
+     <Border DockPanel.Dock="Top" Background="{StaticResource AcentoSuave}" Padding="12,8" CornerRadius="6" Margin="0,0,0,8">
+      <TextBlock x:Name="ExplicacionVista" TextWrapping="Wrap" Foreground="{StaticResource TextoPrincipal}"/>
+     </Border>
+     <DockPanel DockPanel.Dock="Top" x:Name="Herramientas" Margin="0,0,0,8">
+      <Button DockPanel.Dock="Right" Content="Eliminar" x:Name="Eliminar" Click="Quitar" ToolTip="Eliminar el dato seleccionado (Supr)"/>
+      <Button Content="−" Click="Reducir" ToolTip="Alejar"/>
+      <Button x:Name="Escala" Content="100 %" Click="Encajar" MinWidth="74" ToolTip="Ajustar a la ventana"/>
+      <Button Content="+" Click="Ampliar" ToolTip="Acercar"/>
+      <CheckBox x:Name="Guias" Content="Guías" IsChecked="True" Margin="14,0" VerticalAlignment="Center" Click="Redibujar"/>
+     </DockPanel>
+     <Border Background="{StaticResource FondoVistaPrevia}" CornerRadius="10" Padding="14" x:Name="Marco">
+      <ScrollViewer x:Name="Lienzo" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                    SizeChanged="Redimensionar" PreviewMouseWheel="Rueda" Focusable="False">
+       <Viewbox x:Name="Ampliacion" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <c:VistaHoja x:Name="Vista" AllowDrop="True" Drop="Colocar" DragEnter="SobreHoja" DragOver="SobreHoja" Focusable="True"
+          MouseRightButtonUp="MenuImagen"
+          MouseLeftButtonDown="Pulsar" MouseMove="Desplazar" MouseLeftButtonUp="Soltar"
+          LostMouseCapture="CancelarArrastre" PreviewKeyDown="TeclasHoja"/>
+       </Viewbox>
+      </ScrollViewer>
+     </Border>
     </DockPanel>
+   </Grid>
+  </Grid>
+ </DockPanel>
 </Window>

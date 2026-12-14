@@ -1,0 +1,48 @@
+<Window x:Class="ImpresionMasiva.Controles.PrepararColumnas"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Separar una columna" Width="1040" Height="675" MinWidth="800" MinHeight="540"
+ Background="{StaticResource Fondo}" FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterOwner">
+ <Border Background="{StaticResource Fondo}" Padding="22">
+  <DockPanel>
+   <StackPanel DockPanel.Dock="Top">
+    <TextBlock Text="Separar una columna" Style="{StaticResource TituloPagina}"/>
+    <WrapPanel Margin="0,12,0,6">
+     <TextBlock Text="Columna" VerticalAlignment="Center" Margin="0,0,8,0"/>
+     <ComboBox x:Name="Origen" Width="214"/>
+     <TextBlock Text="Separar por" VerticalAlignment="Center" Margin="16,0,8,0"/>
+     <ComboBox x:Name="Tipo" Width="176"/>
+     <TextBox x:Name="Otro" Width="100" Margin="6,0" ToolTip="Escribe uno o varios caracteres"/>
+    </WrapPanel>
+    <TextBlock x:Name="Nota" Foreground="{StaticResource TextoSecundario}" TextWrapping="Wrap" Margin="0,2,0,10"/>
+    <DockPanel Margin="0,0,0,8">
+     <CheckBox x:Name="SoloDudas" DockPanel.Dock="Right" Click="Filtrar" Content="Solo filas para revisar" VerticalAlignment="Center"/>
+     <TextBlock x:Name="Resumen" FontWeight="SemiBold" TextWrapping="Wrap"/>
+    </DockPanel>
+   </StackPanel>
+   <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+    <Button DockPanel.Dock="Right" x:Name="Aplicar" Style="{StaticResource BotonPrincipal}" Content="Aplicar a la lista" Click="Confirmar"/>
+    <Button DockPanel.Dock="Right" Content="Cancelar" IsCancel="True" Margin="0,0,8,0"/>
+    <TextBlock x:Name="Estado" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,10,0"/>
+   </DockPanel>
+   <StackPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+    <TextBlock x:Name="Etiqueta" FontWeight="SemiBold" Text="Selecciona una fila para corregirla"/>
+    <DockPanel Margin="0,5,0,8">
+     <Button x:Name="Restaurar" DockPanel.Dock="Right" Content="Restaurar fila" Margin="8,0,0,0" Click="Revertir"/>
+     <TextBox x:Name="Correccion" MaxHeight="72" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" TextChanged="EditarFila"/>
+    </DockPanel>
+    <WrapPanel>
+     <CheckBox x:Name="Conservar" Content="Conservar la columna original" Margin="0,0,12,0" Click="ConservarCambio"/>
+     <TextBlock x:Name="Motivo" Foreground="{StaticResource TextoSecundario}"/>
+    </WrapPanel>
+   </StackPanel>
+   <DataGrid x:Name="Muestra" AutoGenerateColumns="False" CanUserSortColumns="False" SelectionMode="Single"
+    HeadersVisibility="Column" IsReadOnly="True" CanUserReorderColumns="False" MinRowHeight="34" ColumnHeaderHeight="48"
+    SelectionChanged="ElegirFila" EnableColumnVirtualization="True" AlternatingRowBackground="{StaticResource SuperficieSuave}">
+    <DataGrid.RowStyle><Style TargetType="DataGridRow"><Style.Triggers>
+     <DataTrigger Binding="{Binding Revisar}" Value="True"><Setter Property="Background" Value="#FFF0CE"/></DataTrigger>
+    </Style.Triggers></Style></DataGrid.RowStyle>
+   </DataGrid>
+  </DockPanel>
+ </Border>
+</Window>

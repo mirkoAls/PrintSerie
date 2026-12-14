@@ -5,3 +5,7 @@ obj/
 *.suo
 TestResults/
 publicar/
+
+# Notas internas (no se publican)
+IDEAS-*.md
+PENDIENTES-*.md

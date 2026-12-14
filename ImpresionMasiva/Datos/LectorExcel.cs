@@ -16,12 +16,14 @@ public static class LectorExcel
 
     public static string LetraColumna(int columna) => CellReference.ConvertNumToColString(columna - 1);
 
-    public static IReadOnlyList<InfoHojaExcel> ListarHojas(string archivo)
+    public static IReadOnlyList<InfoHojaExcel> ListarHojas(string archivo, bool soloConDatos = false)
     {
         var libro = AbrirLibro(archivo, out _);
         try
         {
+            var formato = new DataFormatter(CultureInfo.CurrentCulture);
             return Enumerable.Range(0, libro.NumberOfSheets)
+                .Where(i => !soloConDatos || TieneDatos(libro.GetSheetAt(i), formato))
                 .Select(i => new InfoHojaExcel(i, libro.GetSheetName(i), libro.IsSheetHidden(i)))
                 .ToList();
         }
@@ -29,6 +31,14 @@ public static class LectorExcel
         {
             libro.Close();
         }
+    }
+
+    private static bool TieneDatos(ISheet hoja, DataFormatter formato)
+    {
+        foreach (IRow fila in hoja)
+            if (fila.Cells.Any(c => LimpiezaTexto.Limpiar(TextoCelda(c, formato)).Length > 0))
+                return true;
+        return false;
     }
 
     /// <param name="filaEncabezados">Número de fila como en Excel (1 = primera); 0 si no hay encabezados.</param>
@@ -240,7 +250,7 @@ public static class LectorExcel
                     if (celda.CellStyle.DataFormat == FormatoFechaEstandar)
                     {
                         notas.Add("fecha con el formato de fecha estándar de Excel, que cambia según la configuración regional; " +
-                                  $"con la fecha corta de esta estación sería {fecha.ToString(cultura.DateTimeFormat.ShortDatePattern, cultura)}");
+                                  $"con la fecha corta de esta PC sería {fecha.ToString(cultura.DateTimeFormat.ShortDatePattern, cultura)}");
                     }
                     else
                     {

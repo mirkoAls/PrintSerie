@@ -12,7 +12,7 @@ public static class ComposicionTexto
         texto ??= string.Empty;
         double tamano = elemento.TamanoPt;
         double minimo = elemento.TamanoMinimoPt > 0 ? Math.Min(elemento.TamanoMinimoPt, tamano) : tamano;
-        var formato = MedidorTexto.Formatear(texto, elemento.Fuente, tamano, elemento.Negrita);
+        var formato = MedidorTexto.Formatear(texto, elemento.Fuente, tamano, elemento.Negrita, elemento.Cursiva);
         bool reducido = false;
 
         if (elemento.AnchoMaximoMm is double maximo)
@@ -20,7 +20,7 @@ public static class ComposicionTexto
             while (Unidades.DipAMm(formato.Width) > maximo + Tolerancia && tamano - PasoReduccionPt >= minimo - Tolerancia)
             {
                 tamano = Math.Round(tamano - PasoReduccionPt, 3);
-                formato = MedidorTexto.Formatear(texto, elemento.Fuente, tamano, elemento.Negrita);
+                formato = MedidorTexto.Formatear(texto, elemento.Fuente, tamano, elemento.Negrita, elemento.Cursiva);
                 reducido = true;
             }
         }
@@ -36,6 +36,11 @@ public static class ComposicionTexto
 
         double baseDesdeArriba = Unidades.DipAMm(formato.Baseline);
         var caja = new RectMm(izquierda, elemento.YMm - baseDesdeArriba, ancho, Unidades.DipAMm(formato.Height));
-        return new TextoColocado(texto, elemento.Fuente, elemento.Negrita, tamano, izquierda, elemento.YMm, ancho, caja, entra, reducido);
+        return new TextoColocado(texto, elemento.Fuente, elemento.Negrita, tamano, izquierda, elemento.YMm, ancho, caja, entra, reducido)
+        {
+            Cursiva = elemento.Cursiva,
+            Subrayado = elemento.Subrayado,
+            ColorHex = elemento.ColorHex
+        };
     }
 }

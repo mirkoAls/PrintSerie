@@ -164,6 +164,10 @@ public static class ServicioImpresion
         using var servidor = new LocalPrintServer();
         using var cola = AbrirCola(servidor, perfil.Impresora);
         var ticket = CrearTicket(cola, perfil, out var estado);
+        if (estado.TieneProblemas || ticket.Duplexing == Duplexing.TwoSidedLongEdge ||
+            ticket.Duplexing == Duplexing.TwoSidedShortEdge || ticket.CopyCount > 1 ||
+            ticket.PagesPerSheet > 1 || (ticket.PageScalingFactor ?? 100) != 100)
+            throw new InvalidOperationException("La impresora cambió la configuración de la hoja.");
         cola.CurrentJobSettings.Description = descripcion;
         var escritor = PrintQueue.CreateXpsDocumentWriter(cola);
         var tamano = new Size(Unidades.MmADip(perfil.AnchoPaginaMm), Unidades.MmADip(perfil.AltoPaginaMm));
@@ -181,6 +185,9 @@ public static class ServicioImpresion
             PageMediaSize = tamanoPedido,
             PageOrientation = orientacion,
             CopyCount = 1,
+            Duplexing = Duplexing.OneSided,
+            PagesPerSheet = 1,
+            PageScalingFactor = 100,
         };
 
         var resultado = cola.MergeAndValidatePrintTicket(cola.UserPrintTicket ?? cola.DefaultPrintTicket, pedido);
@@ -247,6 +254,13 @@ public static class ServicioImpresion
         {
             case "A4":
                 return new PageMediaSize(PageMediaSizeName.ISOA4, ancho, alto);
+            case "A3": return new PageMediaSize(PageMediaSizeName.ISOA3, ancho, alto);
+            case "A5": return new PageMediaSize(PageMediaSizeName.ISOA5, ancho, alto);
+            case "A6": return new PageMediaSize(PageMediaSizeName.ISOA6, ancho, alto);
+            case "A2": return new PageMediaSize(PageMediaSizeName.ISOA2, ancho, alto);
+            case "A1": return new PageMediaSize(PageMediaSizeName.ISOA1, ancho, alto);
+            case "Legal": return new PageMediaSize(PageMediaSizeName.NorthAmericaLegal, ancho, alto);
+            case "Tabloide": return new PageMediaSize(PageMediaSizeName.NorthAmericaTabloid, ancho, alto);
             case "Carta":
                 return new PageMediaSize(PageMediaSizeName.NorthAmericaLetter, ancho, alto);
             default:

@@ -2,37 +2,50 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StackPanel>
-        <TextBlock Text="Perfil de impresión" Style="{StaticResource Titulo}" />
-        <TextBlock Text="Lo usan las pruebas T2 y T4." Style="{StaticResource Nota}" />
+        <TextBlock Text="Perfil de impresión" Style="{StaticResource TituloPanel}" />
+        <TextBlock Style="{StaticResource Nota}"
+                   Text="Impresora, bandeja y papel con los que se imprimen las hojas de prueba. Es el mismo para «Texto en papel» y «Calibrar la impresora»." />
 
-        <TextBlock Text="Impresora" Style="{StaticResource Etiqueta}" />
+        <TextBlock Text="Impresora" Style="{StaticResource Etiqueta}" Margin="0,18,0,5" />
         <DockPanel>
-            <Button DockPanel.Dock="Right" Content="↻" Width="30" Margin="4,0,0,0" Padding="0"
-                    ToolTip="Volver a leer las impresoras" Click="AlRecargarImpresoras" />
+            <Button DockPanel.Dock="Right" Width="34" Margin="6,0,0,0" Padding="0"
+                    ToolTip="Volver a leer las impresoras instaladas" Click="AlRecargarImpresoras">
+                <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="13" />
+            </Button>
             <ComboBox x:Name="Impresoras" SelectionChanged="AlCambiarImpresora" />
         </DockPanel>
 
-        <TextBlock Text="Bandeja (nombre en el driver)" Style="{StaticResource Etiqueta}" />
+        <TextBlock Text="Bandeja" Style="{StaticResource Etiqueta}" />
         <ComboBox x:Name="Bandejas" SelectionChanged="AlCambiarPerfil" />
+        <TextBlock Text="Con el nombre que le da el driver de la impresora." Style="{StaticResource Nota}" />
 
         <TextBlock Text="Papel" Style="{StaticResource Etiqueta}" />
         <ComboBox x:Name="Papeles" SelectionChanged="AlCambiarPapel" />
-        <Grid x:Name="MedidasPersonalizadas" Margin="0,4,0,0" IsEnabled="False">
+        <Grid x:Name="MedidasPersonalizadas" Margin="0,8,0,0" IsEnabled="False">
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Style.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <TextBlock Text="Ancho mm" VerticalAlignment="Center" Margin="0,0,4,0" />
+            <TextBlock Text="Ancho" VerticalAlignment="Center" Margin="0,0,6,0" />
             <TextBox x:Name="AnchoPapel" Grid.Column="1" Text="200" TextChanged="AlCambiarPerfil" />
-            <TextBlock Grid.Column="2" Text="Alto mm" VerticalAlignment="Center" Margin="8,0,4,0" />
+            <TextBlock Grid.Column="2" Text="Alto" VerticalAlignment="Center" Margin="12,0,6,0" />
             <TextBox x:Name="AltoPapel" Grid.Column="3" Text="250" TextChanged="AlCambiarPerfil" />
         </Grid>
 
         <TextBlock Text="Orientación" Style="{StaticResource Etiqueta}" />
         <StackPanel Orientation="Horizontal">
-            <RadioButton x:Name="Vertical" Content="Vertical" IsChecked="True" Margin="0,0,16,0" Checked="AlCambiarPerfil" />
+            <RadioButton x:Name="Vertical" Content="Vertical" IsChecked="True" Margin="0,0,20,0" Checked="AlCambiarPerfil" />
             <RadioButton x:Name="Horizontal" Content="Horizontal" Checked="AlCambiarPerfil" />
         </StackPanel>
 
@@ -44,14 +57,19 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <TextBlock Text="X" VerticalAlignment="Center" Margin="0,0,4,0" />
+            <TextBlock Text="X" VerticalAlignment="Center" Margin="0,0,6,0" />
             <TextBox x:Name="AjusteX" Grid.Column="1" Text="0" TextChanged="AlCambiarPerfil" />
-            <TextBlock Grid.Column="2" Text="Y" VerticalAlignment="Center" Margin="8,0,4,0" />
+            <TextBlock Grid.Column="2" Text="Y" VerticalAlignment="Center" Margin="12,0,6,0" />
             <TextBox x:Name="AjusteY" Grid.Column="3" Text="0" TextChanged="AlCambiarPerfil" />
         </Grid>
-        <TextBlock Text="Se aplica al imprimir, como desplazamiento de toda la página." Style="{StaticResource Nota}" />
+        <TextBlock Style="{StaticResource Nota}"
+                   Text="Corre toda la página al imprimir. Se calcula en «Calibrar la impresora»; con 0 se imprime sin corregir." />
 
-        <Button Content="Comprobar con el driver" Click="AlComprobar" />
-        <TextBlock x:Name="Resultado" Style="{StaticResource Nota}" Margin="0,8,0,0" />
+        <Button Content="Comprobar con el driver" Click="AlComprobar" Margin="0,20,0,0" />
+        <TextBlock Style="{StaticResource Nota}"
+                   Text="Confirma que la impresora acepta este papel y esta bandeja, y marca en la vista previa el área donde puede imprimir." />
+        <Border Style="{StaticResource Resultado}">
+            <TextBlock x:Name="Resultado" TextWrapping="Wrap" />
+        </Border>
     </StackPanel>
 </UserControl>

@@ -106,8 +106,11 @@ public class PruebasExcel : IDisposable
     [MemberData(nameof(Formatos))]
     public void ListaLasPestanas(string formato)
     {
-        var hojas = LectorExcel.ListarHojas(Crear(formato));
+        string archivo = Crear(formato);
+        var hojas = LectorExcel.ListarHojas(archivo);
         Assert.Equal(new[] { "Inscritos", "Notas" }, hojas.Select(h => h.Nombre));
+        Assert.Equal("Inscritos", Assert.Single(LectorExcel.ListarHojas(archivo, soloConDatos: true)).Nombre);
+        Assert.Equal(4, DeteccionEncabezados.Detectar(LectorExcel.Leer(archivo, 0, 0)));
     }
 
     [Theory]

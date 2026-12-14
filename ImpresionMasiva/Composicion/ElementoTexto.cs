@@ -13,11 +13,15 @@ public enum Anclaje
 /// </summary>
 public sealed class ElementoTexto
 {
+    internal ElementoTexto Copiar() => (ElementoTexto)MemberwiseClone();
     public double XMm { get; set; }
     public double YMm { get; set; }
     public Anclaje Anclaje { get; set; }
     public string Fuente { get; set; } = "Arial";
     public bool Negrita { get; set; }
+    public bool Cursiva { get; set; }
+    public bool Subrayado { get; set; }
+    public string ColorHex { get; set; } = "#000000";
     public double TamanoPt { get; set; } = 12;
 
     /// <summary>0 = no se reduce.</summary>
@@ -46,6 +50,9 @@ public sealed class TextoColocado
     public string Texto { get; }
     public string Fuente { get; }
     public bool Negrita { get; }
+    public bool Cursiva { get; internal set; }
+    public bool Subrayado { get; internal set; }
+    public string ColorHex { get; internal set; } = "#000000";
 
     /// <summary>Tamaño usado, después de la reducción si hizo falta.</summary>
     public double TamanoPt { get; }
