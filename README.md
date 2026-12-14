@@ -6,6 +6,12 @@ Nació para eventos: a veces llegan 100 certificados ya impresos y falta añadir
 
 > **Estado:** en desarrollo. Esta es una versión temprana centrada en el recorrido principal (lista → plantilla → ubicar los datos → imprimir). Úsala con cuidado y revisa siempre una prueba en papel antes de un lote grande.
 
+## Así se ve
+
+![Pantalla principal de PrintSerie: paso 1, importar la lista desde Excel](docs/capturas/principal.png)
+
+El recorrido guía en cuatro pasos: **Tu lista → El certificado → Ubicar los datos → Imprimir**.
+
 ## Qué resuelve que Word no hace cómodo
 
 - **Calibración por impresora y bandeja**, separada del diseño, para acertar sobre papel preimpreso.
